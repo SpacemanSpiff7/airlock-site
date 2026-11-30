@@ -7,10 +7,16 @@ export function PrivacyPage() {
         <header className="document-heading">
           <p className="eyebrow">Airlock privacy</p>
           <h1>Privacy</h1>
-          <p className="document-lede">
-            Airlock keeps its breathing and blocking records on your iPhone. We cannot see your breathing history,
-            Airtime, or Screen Time choices.
-          </p>
+          <div className="document-lede">
+            <p>
+              Airlock keeps its breathing and blocking records on your iPhone. We cannot see your breathing history,
+              Airtime, or Screen Time choices.
+            </p>
+            <p>
+              Exporting your history, automatically sharing daily history with companion apps on your iPhone,
+              and using the optional Live Activity timer require Airlock 1.2 or later.
+            </p>
+          </div>
           <p className="updated">Last updated: 2026-11-24</p>
         </header>
 

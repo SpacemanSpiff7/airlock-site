@@ -78,6 +78,12 @@ for (const [route, file, content] of pages) {
   });
 }
 
+test('privacy explains version-dependent features before the dated policy article', async () => {
+  const html = await readFile('dist/privacy/index.html', 'utf8');
+  const header = html.match(/<header class="document-heading">([\s\S]*?)<\/header>/)?.[1];
+  assert.match(header, /Exporting your history, automatically sharing daily history with companion apps on your iPhone, and using the optional Live Activity timer require Airlock 1\.2 or later\./);
+});
+
 test('robots permits crawling and sitemap contains exactly the canonical pages', async () => {
   const robots = await readFile('dist/robots.txt', 'utf8');
   assert.match(robots, /User-agent: \*\s+Allow: \/\s+Sitemap: https:\/\/airlockapp\.org\/sitemap\.xml/);

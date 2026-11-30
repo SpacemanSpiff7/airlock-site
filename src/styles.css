@@ -1305,6 +1305,14 @@ summary:focus-visible {
   line-height: 1.45;
 }
 
+.document-lede p {
+  margin: 0;
+}
+
+.document-lede p + p {
+  margin-top: 1em;
+}
+
 .updated {
   grid-column: 2;
   margin-top: 1.5rem;
@@ -1773,9 +1781,13 @@ summary:focus-visible {
   }
 
   .document-heading {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 2rem;
     margin-bottom: 5rem;
+  }
+
+  .document-heading h1 {
+    font-size: min(clamp(5.5rem, 13vw, 10.5rem), 26vw);
   }
 
   .document-lede,
@@ -1863,7 +1875,7 @@ summary:focus-visible {
   }
 
   .document-heading h1 {
-    font-size: 5.5rem;
+    font-size: min(5.5rem, 26vw);
   }
 
   .support-heading h1 {
