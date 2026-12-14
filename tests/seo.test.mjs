@@ -273,3 +273,26 @@ test('shared study guide uses a public worksheet image at its declared dimension
   assert.ok(html.includes(`property="og:image:height" content="${png.readUInt32BE(20)}"`));
   assert.match(html, /property="og:image:alt" content="[^"]*worksheet[^"]+"/i);
 });
+
+test('shared home links describe Airlock with a wide, accessible preview', async () => {
+  const html = await readFile('dist/index.html', 'utf8');
+  const imageUrl = origin + '/airlock-preview.png';
+  const png = await readFile('dist/airlock-preview.png');
+  assert.equal(png.toString('hex', 0, 8), '89504e470d0a1a0a');
+  assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [1200, 630]);
+  assert.ok(html.includes('property="og:image:type" content="image/png"'));
+  assert.ok(html.includes('property="og:image:width" content="1200"'));
+  assert.ok(html.includes('property="og:image:height" content="630"'));
+  assert.ok(html.includes('name="twitter:card" content="summary_large_image"'));
+  for (const key of ['image', 'image:alt', 'title', 'description']) {
+    const values = ['property="og:', 'name="twitter:'].map(prefix => {
+      const parts = html.split(`${prefix}${key}" content="`);
+      assert.equal(parts.length, 2, `Expected one ${prefix}${key} tag`);
+      return parts[1].split('"')[0];
+    });
+    assert.equal(values[0], values[1]);
+    assert.ok(values[0].length > 0);
+    if (key === 'image') assert.equal(values[0], imageUrl);
+    if (key === 'image:alt') assert.match(values[0], /Breathe before you scroll.*flower/i);
+  }
+});
