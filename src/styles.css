@@ -1191,6 +1191,7 @@ summary:focus-visible {
 .study-print:hover { background: var(--sky); }
 .study-print:active { background: var(--coral); }
 .tone-paper :is(a, button):focus-visible { outline: 3px solid var(--ink); outline-offset: 5px; }
+.tone-paper .site-footer a:focus-visible { outline-color: var(--gold); }
 .study-steps { max-width: 800px; margin: 0 0 4rem; padding: 0; list-style: none; counter-reset: study-step; }
 .study-steps li { counter-increment: study-step; position: relative; padding: 2rem 0 2rem 3.5rem; border-top: 1px solid var(--ink); }
 .study-steps li::before { content: "0" counter(study-step); position: absolute; top: 2.15rem; left: 0; font-weight: 700; }

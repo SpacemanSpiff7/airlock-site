@@ -221,6 +221,31 @@ test('an Instagram visitor can open the study guide and keep the same download c
   assert.ok(renderLinks(StudyPage, 'other').includes(campaignLinksForSource(null).appStoreUrl));
 });
 
+test('support and privacy footers lead to Airlock with the same download campaign', async () => {
+  for (const [route, name, other] of [['support', 'SupportPage', 'privacy'], ['privacy', 'PrivacyPage', 'support']]) {
+    const { [name]: Page } = await server.ssrLoadModule('/src/pages/' + name + '.tsx');
+    const checkFooter = (html, value) => {
+      const footer = decode(html.match(/<footer\b[^>]*>(.*?)<\/footer>/s)[1]);
+      const links = [...footer.matchAll(/<a [^>]*href="([^"]+)"/g)].map(match => match[1]);
+      assert.deepEqual(links, ['../study/' + value.siteSearch, '../' + other + '/' + value.siteSearch, value.appStoreUrl]);
+      assert.ok(footer.includes('Airlock on the App Store'));
+      assert.ok(html.includes('href="../' + route + '/' + value.siteSearch + '" aria-current="page"'));
+    };
+    checkFooter(await readFile('dist/' + route + '/index.html', 'utf8'), campaignLinksForSource(null));
+    for (const source of [null, 'ig', 'instagram', 'other']) {
+      const value = campaignLinksForSource(source);
+      checkFooter(renderToStaticMarkup(createElement(CampaignLinks.Provider, { value }, createElement(Page))), value);
+    }
+  }
+});
+
+test('paper pages keep a light keyboard focus outline on the dark footer', async () => {
+  const html = await readFile('dist/privacy/index.html', 'utf8');
+  const [, stylesheet] = html.match(/<link[^>]+href="([^"]+\.css)"/);
+  const css = await readFile(resolve('dist', '.' + stylesheet), 'utf8');
+  assert.match(css, /\.tone-paper \.site-footer a:focus-visible\s*\{[^}]*outline-color:\s*var\(--gold\)/);
+});
+
 test('first render stays deterministic independently of the campaign query', () => {
   const baseline = render('/');
   assert.ok(baseline.includes(campaignLinksForSource(null).appStoreUrl.replaceAll('&', '&amp;')));

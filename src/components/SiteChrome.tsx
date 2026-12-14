@@ -19,7 +19,7 @@ const routes = {
 
 export function SiteChrome({ current, children, tone = 'night' }: SiteChromeProps) {
   const inside = current !== 'home';
-  const { siteSearch } = useContext(CampaignLinks);
+  const { siteSearch, appStoreUrl } = useContext(CampaignLinks);
   const link = (page: PageName) => (inside ? routes[page].fromInside : routes[page].fromHome) + siteSearch;
 
   return (
@@ -46,8 +46,11 @@ export function SiteChrome({ current, children, tone = 'night' }: SiteChromeProp
         <p className="copyright">© 2026 Airlock.</p>
         <div className="footer-links">
           <a href={link('study')} aria-current={current === 'study' ? 'page' : undefined}>Study guide</a>
-          <a href={link('privacy')}>Privacy</a>
-          <a href={link('support')}>Support</a>
+          {current !== 'privacy' && <a href={link('privacy')}>Privacy</a>}
+          {current !== 'support' && <a href={link('support')}>Support</a>}
+          {(current === 'privacy' || current === 'support') && (
+            <a href={appStoreUrl} target="_blank" rel="noreferrer">Airlock on the App Store</a>
+          )}
           {current === 'home' && (
             <a href="https://www.instagram.com/airlockapp/" rel="noreferrer">Instagram</a>
           )}
