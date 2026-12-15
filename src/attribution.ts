@@ -13,11 +13,12 @@ const websiteLinks = {
   siteSearch: ''
 };
 
+const instagramSearch = '?utm_source=ig';
 const instagramLinks = {
-  secondaryHeroLink: flowerReelLink,
+  secondaryHeroLink: { href: `/block-instagram/${instagramSearch}`, label: 'How to block Instagram', arrow: '→' },
   appStoreUrl: 'https://apps.apple.com/app/apple-store/id6808816509?pt=128785261&ct=instagram_bio&mt=8',
   appStoreQr: '/study/app-store-instagram_bio.png',
-  siteSearch: '?utm_source=ig'
+  siteSearch: instagramSearch
 };
 
 export const CampaignLinks = createContext(websiteLinks);

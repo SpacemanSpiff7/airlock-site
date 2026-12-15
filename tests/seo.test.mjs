@@ -185,14 +185,15 @@ test('untagged visits from Instagram’s link redirect use the Instagram experie
   assert.equal(campaignLinksForSource(null, ''), website);
 });
 
-test('the Instagram homepage offers the published flower exercise after the download link', async () => {
+test('the homepage keeps the download first and offers Instagram visitors the one-app setup guide', async () => {
   const { HomePage } = await server.ssrLoadModule('/src/pages/HomePage.tsx');
   const exercise = 'https://www.instagram.com/airlockapp/reel/DfNU9EsAreW/';
+  const setup = '/block-instagram/?utm_source=ig';
   for (const [source, expectedHref, label] of [
     [null, '#how-it-works', 'Meet Airlock'],
     ['newsletter', '#how-it-works', 'Meet Airlock'],
-    ['ig', exercise, 'Take three breaths on Instagram'],
-    ['Instagram', exercise, 'Take three breaths on Instagram']
+    ['ig', setup, 'How to block Instagram'],
+    ['Instagram', setup, 'How to block Instagram']
   ]) {
     const value = campaignLinksForSource(source);
     const page = renderToStaticMarkup(createElement(CampaignLinks.Provider, { value }, createElement(HomePage)));
@@ -201,6 +202,8 @@ test('the Instagram homepage offers the published flower exercise after the down
     assert.deepEqual(links.map(link => link[1]), [value.appStoreUrl, expectedHref]);
     assert.ok(links[0][2].startsWith('Download Airlock free'));
     assert.ok(links[1][2].startsWith(label));
+    assert.equal(page.split(exercise).length - 1, 1);
+    assert.ok(page.indexOf(exercise) > page.indexOf('id="breathe"'));
   }
 });
 
