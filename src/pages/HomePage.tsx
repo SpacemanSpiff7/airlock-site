@@ -143,6 +143,9 @@ export function HomePage() {
             caption={
               <>
                 <p className="real-app-note">Recorded in an earlier version of Airlock.</p>
+                <a className="primary-link demo-download" href={appStoreUrl} rel="noreferrer">
+                  Download Airlock free <span aria-hidden="true">↗</span>
+                </a>
                 <ShareLink item="demo" />
               </>
             }

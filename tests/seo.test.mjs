@@ -268,6 +268,19 @@ test('the homepage keeps the download first and offers Instagram visitors the on
   }
 });
 
+test('the demo caption offers the same App Store destination as the rest of the page', async () => {
+  const { HomePage } = await server.ssrLoadModule('/src/pages/HomePage.tsx');
+  for (const source of [null, 'ig']) {
+    const value = campaignLinksForSource(source);
+    const home = renderToStaticMarkup(createElement(CampaignLinks.Provider, { value }, createElement(HomePage)));
+    const caption = decode(home.match(/<figure class="loop-story-media">.*?<figcaption>(.*?)<\/figcaption>/s)[1]);
+    const links = [...caption.matchAll(/<a [^>]*href="([^"]+)"[^>]*>(.*?)<\/a>/gs)];
+    assert.deepEqual(links.map(link => link[1]), [value.appStoreUrl]);
+    assert.match(links[0][0], /rel="noreferrer"/);
+    assert.ok(links[0][2].startsWith('Download Airlock free'));
+  }
+});
+
 test('an Instagram visitor can open the study guide and keep the same download campaign', async () => {
   const { HomePage } = await server.ssrLoadModule('/src/pages/HomePage.tsx');
   const { StudyPage } = await server.ssrLoadModule('/src/pages/StudyPage.tsx');

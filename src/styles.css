@@ -1072,6 +1072,38 @@ summary:focus-visible {
   color: var(--paper);
 }
 
+/* Arrivals at the shared clip skip the download link in the hero. */
+html:has(#session-video:target) { scroll-behavior: auto; }
+.loop-story-media .demo-download { display: none; }
+
+.loop-story-media:has(#session-video:target) {
+  width: min(100%, 430px);
+  row-gap: 1rem;
+}
+
+/* Keep the version notice and both touch targets in view on short screens. */
+.loop-story-media:has(#session-video:target) .looping-phone-frame {
+  max-width: max(176px, 43svh - 4.5rem);
+}
+
+.loop-story-media:has(#session-video:target) figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: .75rem;
+}
+
+.loop-story-media:has(#session-video:target) .real-app-note { flex-basis: 100%; }
+.loop-story-media:has(#session-video:target) .study-actions { margin: 0; }
+
+.loop-story-media:has(#session-video:target) .demo-download {
+  display: inline-flex;
+  min-height: 44px;
+  gap: .5rem;
+  padding: .7rem 1rem;
+}
+
 .loop-story-media textarea::selection {
   color: var(--ink);
   background: var(--paper);
@@ -1085,7 +1117,7 @@ summary:focus-visible {
   color: var(--ink);
 }
 
-.loop-story-media :is(button, textarea):focus-visible {
+.loop-story-media :is(a, button, textarea):focus-visible {
   outline: 3px solid var(--gold);
   outline-offset: 5px;
 }
