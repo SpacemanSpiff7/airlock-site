@@ -371,6 +371,22 @@ test('the homepage and guide pair each desktop QR with the correct App Store lin
   }
 });
 
+test('the press kit cites the public finalist entry without carrying over referral data', async () => {
+  const { PressPage } = await server.ssrLoadModule('/src/pages/PressPage.tsx');
+  const versions = [await readFile('dist/press/index.html', 'utf8')];
+  for (const source of [null, 'ig']) {
+    const value = campaignLinksForSource(source);
+    versions.push(renderToStaticMarkup(createElement(CampaignLinks.Provider, { value }, createElement(PressPage))));
+  }
+  for (const page of versions) {
+    assert.ok(page.includes('The Usefuls 2026'));
+    assert.ok(page.includes('Airlock was a finalist for Best New App, Best No-Subscription App and Best Productivity App.'));
+    assert.deepEqual([...page.matchAll(/<a [^>]*href="(https:\/\/theusefulmedia\.com[^"]*)"[^>]*>/g)].map(m => m[1]),
+      ['https://theusefulmedia.com/apps/usefuls/2026/airlock/']);
+    assert.match(page, /<a [^>]*href="https:\/\/theusefulmedia\.com[^"]*"[^>]*rel="noreferrer"/);
+  }
+});
+
 test('press downloads match the reviewed 1.1 originals and keep campaign tags off the files', async () => {
   const { HomePage } = await server.ssrLoadModule('/src/pages/HomePage.tsx');
   const { PressPage } = await server.ssrLoadModule('/src/pages/PressPage.tsx');

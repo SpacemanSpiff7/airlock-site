@@ -68,6 +68,16 @@ export function PressPage() {
         </section>
 
         <section className="press-section">
+          <h2>The Usefuls 2026</h2>
+          <div>
+            <p>Airlock was a finalist for Best New App, Best No-Subscription App and Best Productivity App.</p>
+            <p className="press-links">
+              <a href="https://theusefulmedia.com/apps/usefuls/2026/airlock/" rel="noreferrer">See Airlock’s finalist page</a>
+            </p>
+          </div>
+        </section>
+
+        <section className="press-section">
           <h2>Contact &amp; links</h2>
           <div className="press-links">
             <a href="mailto:contact@airlockapp.org">contact@airlockapp.org</a>
