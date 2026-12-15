@@ -38,7 +38,11 @@ export function BlockInstagramPage() {
           <li>
             <h2>Need five minutes?</h2>
             <p>
-              In Breathe, a 15-second session earns five minutes of Airtime by default.
+              In Breathe, tap <strong>Begin</strong>. By default, 15 seconds of breathing earns five minutes of Airtime.
+              If you start at 5:00, that’s when the timer reads 4:45.
+              To finish early, pause and tap <strong>End session</strong>, then <strong>Done</strong>.
+            </p>
+            <p>
               In Greenhouse, choose five minutes and tap <strong>Unlock for 5 min</strong>.
               Your whole selection unlocks, then blocks again automatically.
             </p>
@@ -51,6 +55,12 @@ export function BlockInstagramPage() {
             <h2 id="download-title">Try it for your next study session.</h2>
             <p>For iPhone with iOS 26 or later. All features are free, with optional tips and no subscription.</p>
             <a className="primary-link" href={appStoreUrl}>Get Airlock free <span aria-hidden="true">↗</span></a>
+            <div className="study-actions">
+              <p>
+                Tried this setup? <a href="mailto:contact@airlockapp.org?subject=Airlock%20Instagram%20guide">Email us</a> about
+                your first try or a time you used Airlock again. Please leave out chat details and screenshots.
+              </p>
+            </div>
           </div>
           <AppStoreQr />
         </aside>

@@ -385,3 +385,16 @@ test('the Instagram setup guide keeps the original campaign and offers a clean l
     assert.ok(!guide.includes('https://www.instagram.com/'));
   }
 });
+
+test('the short practice explains how to finish, then unlock, and keeps feedback optional', async () => {
+  const page = await readFile('dist/block-instagram/index.html', 'utf8');
+  const step = page.match(/<li><h2>Need five minutes\?<\/h2>(.*?)<\/li>/s)?.[1];
+  assert.ok(step);
+  const text = step.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
+  assert.match(text, /Begin.*15 seconds.*Airtime.*5:00.*4:45.*pause.*End session.*Done.*Greenhouse.*Unlock for 5 min/i);
+  assert.match(text, /whole selection.*automatically.*Morning Lock/i);
+  const links = [...page.matchAll(/href="(mailto:[^"]+)"/g)].map(match => decode(match[1]));
+  assert.deepEqual(links, ['mailto:contact@airlockapp.org?subject=Airlock%20Instagram%20guide']);
+  assert.ok(page.indexOf('Get Airlock free') < page.indexOf(links[0]));
+  assert.ok(page.includes('screenshots'));
+});
