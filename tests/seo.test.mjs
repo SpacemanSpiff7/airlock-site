@@ -301,6 +301,15 @@ test('an Instagram visitor can open the study guide and keep the same download c
   assert.ok(renderLinks(StudyPage, 'other').includes(campaignLinksForSource(null).appStoreUrl));
 });
 
+test('Support explains when unused Airtime expires and which earnings a change affects', async () => {
+  const html = await readFile('dist/support/index.html', 'utf8');
+  const answers = [...html.matchAll(/<details>(.*?)<\/details>/gs)].map(match => match[1].replace(/<[^>]+>/g, ' '));
+  const expiry = answers.find(text => text.includes('unused Airtime'));
+  assert.ok(expiry);
+  assert.match(expiry, /by default, unused Airtime expires four hours after you earn it/i);
+  assert.match(expiry, /Breathe.*Unlock Settings.*Expires after.*Save.*only.*earn after/i);
+});
+
 test('Support offers one optional public review link after help, without any campaign data', async () => {
   const { SupportPage } = await server.ssrLoadModule('/src/pages/SupportPage.tsx');
   const checkReview = html => {

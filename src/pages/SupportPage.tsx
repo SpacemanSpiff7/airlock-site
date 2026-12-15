@@ -51,6 +51,19 @@ export function SupportPage() {
           </details>
 
           <details>
+            <summary>Where did my unused Airtime go?</summary>
+            <p>
+              By default, unused Airtime expires four hours after you earn it. To earn more,
+              follow the prompts in <strong>Breathe</strong>.
+            </p>
+            <p>
+              To change how long Airtime lasts, open Airlock’s <strong>Settings</strong> and
+              tap <strong>Unlock Settings</strong>. Under <strong>Airtime</strong>, change <strong>Expires after</strong> and
+              tap <strong>Save</strong>. The new setting applies only to Airtime you earn after saving.
+            </p>
+          </details>
+
+          <details>
             <summary>I tapped Use Airtime. How do I finish unlocking?</summary>
             <p>
               On iOS 26.5 or later, Use Airtime opens Airlock directly. On iOS 26.0 through 26.4, tap the Airlock
