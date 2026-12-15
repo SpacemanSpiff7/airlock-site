@@ -36,6 +36,19 @@ const { CampaignLinks, campaignLinksForSource } = await server.ssrLoadModule('/s
 const manifest = JSON.parse(await readFile('dist/.vite/manifest.json', 'utf8'));
 const decode = value => value.replaceAll('&amp;', '&');
 
+test('Latin fonts stay small and keep their full companions for other characters', async () => {
+  for (const face of ['BagelFatOne-Regular', 'PlusJakartaSans-Regular', 'PlusJakartaSans-SemiBold', 'PlusJakartaSans-Bold']) {
+    const full = manifest[`src/assets/fonts/${face}.ttf`];
+    const latin = manifest[`src/assets/fonts/${face}-latin.ttf`];
+    assert.ok(full && latin, `Missing full or Latin font for ${face}`);
+    const bytes = (await stat('dist/' + latin.file)).size;
+    assert.ok(bytes > 0 && bytes < (await stat('dist/' + full.file)).size / 2, face);
+  }
+  const license = await readFile('dist/fonts/OFL.txt', 'utf8');
+  assert.ok(license.includes('The Bagel Fat Project Authors'));
+  assert.ok(license.includes('The Plus Jakarta Sans Project Authors'));
+});
+
 for (const [route, file, content] of pages) {
   test(`${route} has complete static content, semantic landmarks and matching canonical`, async () => {
     const html = await readFile(`dist/${file}`, 'utf8');

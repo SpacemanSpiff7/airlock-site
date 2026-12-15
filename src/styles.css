@@ -1,9 +1,29 @@
+/* Serve the full companion only for characters outside the compact file. */
+@font-face {
+  font-family: 'Bagel Fat One';
+  src: url('./assets/fonts/BagelFatOne-Regular-latin.ttf') format('truetype');
+  font-display: swap;
+  font-style: normal;
+  font-weight: 400;
+  unicode-range: U+0000-00FF, U+2000-27FF;
+}
+
 @font-face {
   font-family: 'Bagel Fat One';
   src: url('./assets/fonts/BagelFatOne-Regular.ttf') format('truetype');
   font-display: swap;
   font-style: normal;
   font-weight: 400;
+  unicode-range: U+0100-1FFF, U+2800-10FFFF;
+}
+
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  src: url('./assets/fonts/PlusJakartaSans-Regular-latin.ttf') format('truetype');
+  font-display: swap;
+  font-style: normal;
+  font-weight: 400;
+  unicode-range: U+0000-00FF, U+2000-27FF;
 }
 
 @font-face {
@@ -12,6 +32,16 @@
   font-display: swap;
   font-style: normal;
   font-weight: 400;
+  unicode-range: U+0100-1FFF, U+2800-10FFFF;
+}
+
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  src: url('./assets/fonts/PlusJakartaSans-SemiBold-latin.ttf') format('truetype');
+  font-display: swap;
+  font-style: normal;
+  font-weight: 600;
+  unicode-range: U+0000-00FF, U+2000-27FF;
 }
 
 @font-face {
@@ -20,6 +50,16 @@
   font-display: swap;
   font-style: normal;
   font-weight: 600;
+  unicode-range: U+0100-1FFF, U+2800-10FFFF;
+}
+
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  src: url('./assets/fonts/PlusJakartaSans-Bold-latin.ttf') format('truetype');
+  font-display: swap;
+  font-style: normal;
+  font-weight: 700;
+  unicode-range: U+0000-00FF, U+2000-27FF;
 }
 
 @font-face {
@@ -28,6 +68,7 @@
   font-display: swap;
   font-style: normal;
   font-weight: 700;
+  unicode-range: U+0100-1FFF, U+2800-10FFFF;
 }
 
 @font-face {
