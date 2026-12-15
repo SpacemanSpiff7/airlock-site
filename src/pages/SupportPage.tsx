@@ -70,6 +70,13 @@ export function SupportPage() {
             </p>
           </details>
         </section>
+
+        <p className="support-review">
+          Used Airlock?{' '}
+          <a href="https://apps.apple.com/app/id6808816509?action=write-review" rel="noreferrer">
+            Write a public review on the App Store
+          </a>
+        </p>
       </main>
     </SiteChrome>
   );

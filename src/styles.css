@@ -1600,6 +1600,29 @@ summary:focus-visible {
   line-height: 1.7;
 }
 
+.support-review {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem 1rem;
+  max-width: 920px;
+  margin: 2rem 0 0 auto;
+  text-align: center;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.support-review a {
+  padding-block: 0.65rem;
+  text-wrap: balance;
+  font-weight: 700;
+}
+
+.support-review a:focus-visible {
+  outline-color: currentColor;
+}
+
 @keyframes icon-breathe {
   0%, 100% {
     transform: translateY(0) scale(1);

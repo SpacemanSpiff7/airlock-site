@@ -288,6 +288,24 @@ test('an Instagram visitor can open the study guide and keep the same download c
   assert.ok(renderLinks(StudyPage, 'other').includes(campaignLinksForSource(null).appStoreUrl));
 });
 
+test('Support offers one optional public review link after help, without any campaign data', async () => {
+  const { SupportPage } = await server.ssrLoadModule('/src/pages/SupportPage.tsx');
+  const checkReview = html => {
+    const href = 'https://apps.apple.com/app/id6808816509?action=write-review';
+    const links = [...html.matchAll(/<a [^>]*href="([^"]*write-review[^"]*)"[^>]*>(.*?)<\/a>/gs)];
+    assert.deepEqual(links.map(link => link[1]), [href]);
+    assert.match(links[0][2], /public.*App Store/i);
+    assert.ok(links[0][0].includes('rel="noreferrer"'));
+    assert.ok(html.includes('mailto:contact@airlockapp.org?subject=Airlock%20support'));
+    assert.ok(links[0].index > html.lastIndexOf('</details>'));
+  };
+  checkReview(await readFile('dist/support/index.html', 'utf8'));
+  for (const source of [null, 'ig']) {
+    const value = campaignLinksForSource(source);
+    checkReview(renderToStaticMarkup(createElement(CampaignLinks.Provider, { value }, createElement(SupportPage))));
+  }
+});
+
 test('support and privacy footers lead to Airlock with the same download campaign', async () => {
   for (const [route, name, other] of [['support', 'SupportPage', 'privacy'], ['privacy', 'PrivacyPage', 'support']]) {
     const { [name]: Page } = await server.ssrLoadModule('/src/pages/' + name + '.tsx');
