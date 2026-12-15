@@ -452,7 +452,18 @@ test('the Instagram setup guide keeps the original campaign and offers a clean l
   const { BlockInstagramPage } = await server.ssrLoadModule('/src/pages/BlockInstagramPage.tsx');
   const page = await readFile('dist/block-instagram/index.html', 'utf8');
   assert.ok(page.includes('property="og:url" content="' + origin + '/block-instagram/"'));
-  assert.ok(page.includes('property="og:image" content="' + origin + '/airlock-preview.png"'));
+  const imageUrl = origin + '/block-instagram/guide-preview.png';
+  for (const prefix of ['property="og:', 'name="twitter:']) {
+    assert.ok(page.includes(`${prefix}image" content="${imageUrl}"`));
+    const field = key => page.split(`${prefix}${key}" content="`)[1]?.split('"')[0];
+    assert.match(field('image:alt'), /guide for iPhone.*Block Instagram.*Keep Messages.*Instagram DMs are blocked/i);
+    assert.match(field('description'), /only Instagram.*including its DMs.*Apple Messages stays available/i);
+  }
+  const png = await readFile('dist/block-instagram/guide-preview.png');
+  assert.equal(png.toString('hex', 0, 8), '89504e470d0a1a0a');
+  assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [1200, 630]);
+  assert.ok(page.includes('property="og:image:width" content="1200"'));
+  assert.ok(page.includes('property="og:image:height" content="630"'));
   for (const source of [null, 'ig']) {
     const value = campaignLinksForSource(source);
     const html = Page => renderToStaticMarkup(createElement(CampaignLinks.Provider, { value }, createElement(Page)));
