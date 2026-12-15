@@ -45,7 +45,7 @@ function CopyStudyPlan() {
 }
 
 export function StudyPage() {
-  const { appStoreUrl, siteSearch } = useContext(CampaignLinks);
+  const { appStoreUrl, appStoreQr, siteSearch } = useContext(CampaignLinks);
   return (
     <SiteChrome current="study" tone="paper">
       <main id="main" className="study-main">
@@ -88,12 +88,18 @@ export function StudyPage() {
         </section>
 
         <aside className="study-app" aria-labelledby="study-app-title">
-          <p className="eyebrow">An optional tool</p>
-          <h2 id="study-app-title">Want guided breathing, too?</h2>
-          <p>Airlock is an iPhone app for iOS 26 or later. Guided breathing works on its own. With optional App Blocking, choose apps or websites, breathe to earn Airtime, choose an unlock duration, then tap Unlock.</p>
-          <p>All features are free, with optional tips and no subscription.</p>
-          <p><a href={`../${siteSearch}#breathe`}>Watch a recorded Airlock breathing session</a></p>
-          <a className="primary-link" href={appStoreUrl}>Download Airlock free <span aria-hidden="true">↗</span></a>
+          <div>
+            <p className="eyebrow">An optional tool</p>
+            <h2 id="study-app-title">Want guided breathing, too?</h2>
+            <p>Airlock is an iPhone app for iOS 26 or later. Guided breathing works on its own. With optional App Blocking, choose apps or websites, breathe to earn Airtime, choose an unlock duration, then tap Unlock.</p>
+            <p>All features are free, with optional tips and no subscription.</p>
+            <p><a href={`../${siteSearch}#breathe`}>Watch a recorded Airlock breathing session</a></p>
+            <a className="primary-link" href={appStoreUrl}>Download Airlock free <span aria-hidden="true">↗</span></a>
+          </div>
+          <figure className="study-qr" aria-hidden="true">
+            <img src={appStoreQr} alt="" width="141" height="141" loading="lazy" />
+            <figcaption>Scan with your iPhone to open the App Store.</figcaption>
+          </figure>
         </aside>
 
         <section className="study-sources" aria-labelledby="study-sources-title">

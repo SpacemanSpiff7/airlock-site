@@ -9,12 +9,14 @@ export const flowerReelLink = {
 const websiteLinks = {
   secondaryHeroLink: { href: '#how-it-works', label: 'Meet Airlock', arrow: '↓' },
   appStoreUrl: 'https://apps.apple.com/app/apple-store/id6808816509?pt=128785261&ct=website&mt=8',
+  appStoreQr: '/study/app-store-website.png',
   siteSearch: ''
 };
 
 const instagramLinks = {
   secondaryHeroLink: flowerReelLink,
   appStoreUrl: 'https://apps.apple.com/app/apple-store/id6808816509?pt=128785261&ct=instagram_bio&mt=8',
+  appStoreQr: '/study/app-store-instagram_bio.png',
   siteSearch: '?utm_source=ig'
 };
 
