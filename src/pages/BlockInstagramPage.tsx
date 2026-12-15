@@ -79,8 +79,15 @@ export function BlockInstagramPage() {
           <li>
             <h2>Pick one app.</h2>
             <p>
-              Setting up App Blocking in Airlock? Allow Screen Time access. Select Instagram alone.
-              Leave Messages and categories unchecked. Save.
+              Reading this in Instagram? Open this guide in Safari before you block Instagram.
+            </p>
+            <p>
+              Follow Airlock’s prompts to allow Screen Time access. Skipped setup? In Greenhouse,
+              tap <strong>Set up App Blocking</strong>, then <strong>Allow Screen Time</strong>.
+            </p>
+            <p>
+              In <strong>Apps &amp; websites</strong>, select Instagram alone for your first block.
+              Leave Messages and categories unchecked. Tap <strong>Done</strong>.
             </p>
           </li>
           <li>

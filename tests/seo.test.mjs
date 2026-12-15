@@ -495,6 +495,16 @@ test('the Instagram setup guide keeps the original campaign and offers a clean l
   }
 });
 
+test('the first block works from a skipped setup and names the actual confirmation button', async () => {
+  const page = await readFile('dist/block-instagram/index.html', 'utf8');
+  const step = page.match(/<li><h2>Pick one app\.<\/h2>(.*?)<\/li>/s)?.[1];
+  assert.ok(step);
+  const text = decode(step.replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ');
+  assert.match(text, /Instagram.*Safari.*Skipped setup.*Greenhouse.*Set up App Blocking.*Allow Screen Time/);
+  assert.match(text, /Apps & websites.*Instagram.*Messages.*categories.*Done/);
+  assert.doesNotMatch(text, /\bSave\b/);
+});
+
 test('the short practice explains how to finish, then unlock, and keeps feedback optional', async () => {
   const page = await readFile('dist/block-instagram/index.html', 'utf8');
   const step = page.match(/<li><h2>Need five minutes\?<\/h2>(.*?)<\/li>/s)?.[1];
