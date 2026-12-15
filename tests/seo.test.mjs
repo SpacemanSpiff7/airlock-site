@@ -199,14 +199,20 @@ test('the breathing demo exposes playback controls and starts with a static firs
   assert.doesNotMatch(video, /\bautoplay\b/i);
 });
 
-test('the homepage defers the Greenhouse screenshot and reserves its space', async () => {
+test('step 01 shows the released Greenhouse setup before authorization and defers the image', async () => {
   const html = await readFile('dist/index.html', 'utf8');
   const asset = '/' + manifest['src/assets/screens/greenhouse.webp'].file;
   const tag = html.match(/<img\b[^>]+>/g).find(image => image.includes(`src="${asset}"`));
   assert.ok(tag);
   assert.match(tag, /loading="lazy"/);
-  assert.match(tag, /width="585"/);
-  assert.match(tag, /height="1266"/);
+  assert.match(tag, /width="1206"/);
+  assert.match(tag, /height="2622"/);
+  assert.match(tag, /alt="Set up App Blocking at the top of Greenhouse before Screen Time access is granted\."/);
+  assert.ok(html.includes('Skipped setup? Open Greenhouse and tap <strong>Set up App Blocking</strong>.'));
+  // Airlock 1.1 before authorization. The older Greenhouse image showed an obsolete Edit selection row.
+  const webp = await readFile(resolve('dist', '.' + asset));
+  assert.equal(createHash('sha256').update(webp).digest('hex'),
+    '5ba26d4d61dd1853d369f671261f2871828a507564192a77e652b916d15094ee');
   assert.ok(!html.match(/<link\b[^>]+>/g).some(link => link.includes(`href="${asset}"`)));
 });
 

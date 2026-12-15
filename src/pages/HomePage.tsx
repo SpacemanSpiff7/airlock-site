@@ -125,14 +125,14 @@ export function HomePage() {
               <h3>Choose what gets blocked.</h3>
               <p>
                 Pick apps, websites, or whole categories. Airlock uses Apple’s Screen Time permission to protect that
-                selection.
+                selection. Skipped setup? Open Greenhouse and tap <strong>Set up App Blocking</strong>.
               </p>
             </div>
             <PhoneFrame
               src={greenhouseScreen}
-              alt="Airlock’s Greenhouse screen showing protection and available Airtime"
-              width={585}
-              height={1266}
+              alt="Set up App Blocking at the top of Greenhouse before Screen Time access is granted."
+              width={1206}
+              height={2622}
               loading="lazy"
             />
           </article>
