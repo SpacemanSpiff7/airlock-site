@@ -1,6 +1,48 @@
 import { SiteChrome } from '../components/SiteChrome';
-import { useContext } from 'react';
+import { useContext, useEffect, useState } from 'react';
 import { CampaignLinks } from '../attribution';
+
+export const studyPlanText = `One task ___
+Stop at ___
+Return at ___
+Next action ___
+
+https://airlockapp.org/study/`;
+
+function CopyStudyPlan() {
+  const [status, setStatus] = useState<'idle' | 'copying' | 'copied' | 'manual' | null>(null);
+  useEffect(() => setStatus('idle'), []);
+  if (!status) return null;
+
+  async function copyPlan() {
+    if (status === 'copying') return;
+    setStatus('copying');
+    try {
+      await navigator.clipboard.writeText(studyPlanText);
+      setStatus('copied');
+    } catch {
+      setStatus('manual');
+    }
+  }
+
+  return (
+    <div className="study-actions">
+      <button type="button" className="study-button" onClick={copyPlan}
+        aria-disabled={status === 'copying'} aria-describedby="plan-link">
+        Copy blank plan
+      </button>
+      <span id="plan-link">Includes a link to this guide.</span>
+      <span role="status">
+        {status === 'copied' && 'Copied. Paste it into your notes or study chat.'}
+        {status === 'manual' && 'Couldn’t copy. Select the text below and copy it manually.'}
+      </span>
+      {status === 'manual' && (
+        <textarea aria-label="Blank plan and study guide link" readOnly rows={7}
+          value={studyPlanText} onFocus={event => event.currentTarget.select()} />
+      )}
+    </div>
+  );
+}
 
 export function StudyPage() {
   const { appStoreUrl, siteSearch } = useContext(CampaignLinks);
@@ -12,7 +54,7 @@ export function StudyPage() {
           <h1>Start with <br />one task.</h1>
           <p className="study-lede">Choose a small piece of work, a stop point, and a way back after a break. You can use this guide with paper and a pen.</p>
           <div className="study-actions">
-            <button className="study-print" onClick={() => window.print()}>Print this guide</button>
+            <button className="study-button" onClick={() => window.print()}>Print this guide</button>
             <a href="/study/airlock-study-guide-letter.pdf" download>Download fillable US Letter PDF</a>
             <a href="/study/airlock-study-guide-a4.pdf" download>Download fillable A4 PDF</a>
           </div>
@@ -42,6 +84,7 @@ export function StudyPage() {
             <div><dt>Return at</dt><dd><span className="write-line" aria-hidden="true" /><span className="sr-only">Space to write when you will return</span></dd></div>
             <div><dt>Next action</dt><dd><span className="write-line" aria-hidden="true" /><span className="sr-only">Space to write your first action after the break</span></dd></div>
           </dl>
+          <CopyStudyPlan />
         </section>
 
         <aside className="study-app" aria-labelledby="study-app-title">

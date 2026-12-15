@@ -1177,7 +1177,19 @@ summary:focus-visible {
 .study-lede { max-width: 37rem; font-size: 1.2rem; line-height: 1.65; }
 .study-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.5rem; margin-top: 1rem; }
 .study-actions a { display: inline-flex; align-items: center; min-height: 44px; }
-.study-print {
+.study-actions [role="status"]:not(:empty) { flex-basis: 100%; line-height: 1.6; }
+.study-actions textarea {
+  width: 100%;
+  padding: .75rem;
+  color: inherit;
+  background: transparent;
+  font: inherit;
+  line-height: 1.5;
+  border: 1px solid currentColor;
+  border-radius: .5rem;
+  resize: vertical;
+}
+.study-button {
   min-height: 44px;
   padding: .7rem 1rem;
   color: var(--ink);
@@ -1188,9 +1200,9 @@ summary:focus-visible {
   font-weight: 700;
   cursor: pointer;
 }
-.study-print:hover { background: var(--sky); }
-.study-print:active { background: var(--coral); }
-.tone-paper :is(a, button):focus-visible { outline: 3px solid var(--ink); outline-offset: 5px; }
+.study-button:hover { background: var(--sky); }
+.study-button:active { background: var(--coral); }
+.tone-paper :is(a, button, textarea):focus-visible { outline: 3px solid var(--ink); outline-offset: 5px; }
 .tone-paper .site-footer a:focus-visible { outline-color: var(--gold); }
 .study-steps { max-width: 800px; margin: 0 0 4rem; padding: 0; list-style: none; counter-reset: study-step; }
 .study-steps li { counter-increment: study-step; position: relative; padding: 2rem 0 2rem 3.5rem; border-top: 1px solid var(--ink); }

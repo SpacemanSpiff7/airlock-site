@@ -296,3 +296,13 @@ test('shared home links describe Airlock with a wide, accessible preview', async
     if (key === 'image:alt') assert.match(values[0], /Breathe before you scroll.*flower/i);
   }
 });
+
+test('the blank plan matches the four worksheet lines and includes only the public guide URL', async () => {
+  const { studyPlanText } = await server.ssrLoadModule('/src/pages/StudyPage.tsx');
+  const html = await readFile('dist/study/index.html', 'utf8');
+  const labels = [...html.matchAll(/<dt>([^<]+)<\/dt>/g)].map(match => match[1]);
+  assert.deepEqual(labels, ['One task', 'Stop at', 'Return at', 'Next action']);
+  assert.equal(studyPlanText, labels.map(label => label + ' ___').join('\n') + '\n\n' + origin + '/study/');
+  assert.ok(html.includes('<p class="study-print-source">Get another copy at '));
+  assert.doesNotMatch(html, /Copy blank plan|Copied\.|<textarea/);
+});
