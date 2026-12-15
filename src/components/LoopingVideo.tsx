@@ -70,6 +70,7 @@ export function LoopingVideo({ src, poster, label, children }: LoopingVideoProps
       <div className="loop-story-media">
         <div className="phone-frame looping-phone-frame">
           <video
+            id="session-video"
             ref={videoRef}
             src={src}
             poster={poster}

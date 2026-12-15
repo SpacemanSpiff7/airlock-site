@@ -170,6 +170,25 @@ test('the public homepage identifies the same app and Instagram account as its v
   assert.ok(html.includes(`href="https://apps.apple.com/app/apple-store/id${app.identifier}?`));
 });
 
+test('a missing or denied WebGL 2 context skips the decorative renderer', async () => {
+  const { createFiberRenderer } = await server.ssrLoadModule('/src/components/GhostFibers.tsx');
+  for (const unavailable of [() => null, () => { throw new DOMException('Denied', 'SecurityError'); }]) {
+    const requests = [];
+    const canvas = { getContext(type) { requests.push(type); return unavailable(); } };
+    assert.equal(createFiberRenderer(canvas, 1), null);
+    assert.deepEqual(requests, ['webgl2']);
+  }
+});
+
+test('the study recording link targets the playable video and identifies the earlier version', async () => {
+  const home = await readFile('dist/index.html', 'utf8');
+  const study = await readFile('dist/study/index.html', 'utf8');
+  assert.match(study, /href="\.\.\/#session-video">Watch [^<]*earlier version of Airlock<\/a>/);
+  assert.equal(home.split('id="session-video"').length - 1, 1);
+  assert.match(home, /<video\b[^>]*\bid="session-video"[^>]*\bcontrols\b/);
+  assert.match(home, /<h3 id="breathe">/);
+});
+
 test('the breathing demo exposes playback controls and starts with a static first frame', async () => {
   const html = await readFile('dist/index.html', 'utf8');
   const video = html.match(/<video\b[^>]*>/)?.[0];
@@ -261,8 +280,8 @@ test('an Instagram visitor can open the study guide and keep the same download c
   const guide = home.find(href => href.startsWith('./study/'));
   assert.equal(guide, './study/?utm_source=ig');
   const study = renderLinks(StudyPage, new URL(guide, origin).searchParams.get('utm_source'));
-  assert.ok(study.includes('../?utm_source=ig#breathe'));
-  assert.ok(renderLinks(StudyPage, null).includes('../#breathe'));
+  assert.ok(study.includes('../?utm_source=ig#session-video'));
+  assert.ok(renderLinks(StudyPage, null).includes('../#session-video'));
   assert.ok(study.includes(campaignLinksForSource('ig').appStoreUrl));
   assert.ok(study.includes('../?utm_source=ig'));
   assert.ok(study.filter(href => href.includes('cornell.edu') || href.includes('unc.edu')).every(href => !href.includes('utm_source')));

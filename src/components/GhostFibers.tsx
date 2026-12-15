@@ -195,6 +195,17 @@ export interface GhostFibersProps {
 
 const contexts = new WeakMap<HTMLDivElement, GhostFibersContext>();
 
+export function createFiberRenderer(canvas: HTMLCanvasElement, dpr: number) {
+  // These shaders require WebGL 2. Leave the CSS background in place if the browser denies it.
+  const options = { alpha: false, antialias: false };
+  try {
+    if (!canvas.getContext('webgl2', options)) return null;
+    return new Renderer({ canvas, webgl: 2, ...options, dpr: Math.min(Math.max(dpr, 0.5), 2) });
+  } catch {
+    return null;
+  }
+}
+
 const GhostFibers: FC<GhostFibersProps> = ({
   lineColor = '#140E35',
   glowColor = '#3437A0',
@@ -231,14 +242,11 @@ const GhostFibers: FC<GhostFibersProps> = ({
     const container = containerRef.current;
     if (!container) return;
 
-    const renderer = new Renderer({
-      webgl: 2,
-      alpha: false,
-      antialias: false,
-      dpr: Math.min(Math.max(dpr, 0.5), 2)
-    });
+    const canvas = document.createElement('canvas');
+    const renderer = createFiberRenderer(canvas, dpr);
+    if (!renderer) return;
+
     const gl = renderer.gl;
-    const canvas = gl.canvas as HTMLCanvasElement;
     canvas.style.width = '100%';
     canvas.style.height = '100%';
     canvas.style.display = 'block';

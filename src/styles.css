@@ -1035,6 +1035,7 @@ summary:focus-visible {
 }
 
 .looping-phone-frame video {
+  scroll-margin-top: 3svh;
   display: block;
   width: 100%;
   border-radius: 2.48rem;
