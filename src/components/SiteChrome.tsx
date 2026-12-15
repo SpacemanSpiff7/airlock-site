@@ -5,7 +5,7 @@ import appIcon from '../assets/app-icon.png';
 type PageName = 'home' | 'privacy' | 'support' | 'study' | 'press';
 
 interface SiteChromeProps {
-  current: PageName;
+  current: PageName | 'block-instagram';
   children: ReactNode;
   tone?: 'night' | 'paper' | 'sky';
 }

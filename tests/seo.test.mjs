@@ -26,6 +26,7 @@ const pages = [
   ]],
   ['/support/', 'support/index.html', ['Tell us what happened.', 'Why does Airlock need Screen Time permission?', 'Where is my data?', 'How do I report a bug?', 'Use Airtime opens Airlock directly', 'You can also open Airlock yourself.', 'Unlock for 5 min', 'contact@airlockapp.org']],
   ['/study/', 'study/index.html', ['Name one concrete task.', 'Your next block', 'Return at', 'Next action', 'iOS 26 or later', 'no subscription', 'not endorsements of Airlock']],
+  ['/block-instagram/', 'block-instagram/index.html', ['Block Instagram.', 'Keep Messages.', 'Instagram DMs', 'Screen Time', 'Unlock for 5 min', 'Morning Lock', 'iOS 26 or later', 'no subscription']],
   ['/press/', 'press/index.html', ['Press kit', 'iOS 26 or later', 'contact@airlockapp.org', '15 minutes selected', 'Simulator captures use sample data.', 'Download press kit']]
 ];
 const server = await createServer({ configLoader: 'runner', server: { middlewareMode: true, ws: false }, appType: 'custom' });
@@ -363,5 +364,24 @@ test('press downloads match the reviewed 1.1 originals and keep campaign tags of
     assert.ok(page.includes('href="mailto:contact@airlockapp.org"'));
     const links = [...page.matchAll(/<a [^>]*href="\/press\/([^"]+)"[^>]*download[^>]*>/g)];
     assert.deepEqual(links.map(m => m[1]).sort(), Object.keys(assets).sort());
+  }
+});
+
+test('the Instagram setup guide keeps the original campaign and offers a clean link to share', async () => {
+  const { StudyPage } = await server.ssrLoadModule('/src/pages/StudyPage.tsx');
+  const { BlockInstagramPage } = await server.ssrLoadModule('/src/pages/BlockInstagramPage.tsx');
+  const page = await readFile('dist/block-instagram/index.html', 'utf8');
+  assert.ok(page.includes('property="og:url" content="' + origin + '/block-instagram/"'));
+  assert.ok(page.includes('property="og:image" content="' + origin + '/airlock-preview.png"'));
+  for (const source of [null, 'ig']) {
+    const value = campaignLinksForSource(source);
+    const html = Page => renderToStaticMarkup(createElement(CampaignLinks.Provider, { value }, createElement(Page)));
+    assert.ok(html(StudyPage).includes('href="../block-instagram/' + value.siteSearch + '"'));
+    const guide = html(BlockInstagramPage).replaceAll('&amp;', '&');
+    for (const href of [value.appStoreUrl, '../study/' + value.siteSearch, '../support/' + value.siteSearch]) {
+      assert.ok(guide.includes('href="' + href + '"'), href);
+    }
+    assert.ok(guide.includes('src="' + value.appStoreQr + '"'));
+    assert.ok(!guide.includes('https://www.instagram.com/'));
   }
 });

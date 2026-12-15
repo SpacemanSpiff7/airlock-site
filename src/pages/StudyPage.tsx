@@ -93,6 +93,7 @@ export function StudyPage() {
             <h2 id="study-app-title">Want guided breathing, too?</h2>
             <p>Airlock is an iPhone app for iOS 26 or later. Guided breathing works on its own. With optional App Blocking, choose apps or websites, breathe to earn Airtime, choose an unlock duration, then tap Unlock.</p>
             <p>All features are free, with optional tips and no subscription.</p>
+            <p><a href={`../block-instagram/${siteSearch}`}>How to block Instagram and keep Messages open on iPhone</a></p>
             <p><a href={`../${siteSearch}#breathe`}>Watch a recorded Airlock breathing session</a></p>
             <a className="primary-link" href={appStoreUrl}>Download Airlock free <span aria-hidden="true">↗</span></a>
           </div>

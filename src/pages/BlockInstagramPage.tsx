@@ -1,0 +1,60 @@
+import { useContext } from 'react';
+import { CampaignLinks } from '../attribution';
+import { AppStoreQr, SiteChrome } from '../components/SiteChrome';
+
+export function BlockInstagramPage() {
+  const { appStoreUrl } = useContext(CampaignLinks);
+  return (
+    <SiteChrome current="block-instagram" tone="paper">
+      <main id="main" className="study-main one-app">
+        <header className="study-heading">
+          <p className="eyebrow">Airlock for iPhone</p>
+          <h1>Block Instagram. <br />Keep Messages.</h1>
+          <p className="study-lede">
+            You opened Instagram for the study room number. Now you know how to grout a shower.
+            Still no room number.
+          </p>
+          <p className="study-lede">
+            The block includes Instagram DMs inside the app. Try Messages first.
+          </p>
+          <blockquote>Hey, what room are we in? I’m off Instagram.</blockquote>
+        </header>
+
+        <ol className="study-steps" aria-label="Set up and test App Blocking">
+          <li>
+            <h2>Pick one app.</h2>
+            <p>
+              Setting up App Blocking in Airlock? Allow Screen Time access. Select Instagram alone.
+              Leave Messages and categories unchecked. Save.
+            </p>
+          </li>
+          <li>
+            <h2>Try both apps.</h2>
+            <p>
+              With no active unlock, Instagram should be blocked. Messages should open.
+              Both blocked? Check Airlock’s Settings → Unlock Settings → <strong>Apps &amp; websites</strong>.
+            </p>
+          </li>
+          <li>
+            <h2>Need five minutes?</h2>
+            <p>
+              In Breathe, a 15-second session earns five minutes of Airtime by default.
+              In Greenhouse, choose five minutes and tap <strong>Unlock for 5 min</strong>.
+              Your whole selection unlocks, then blocks again automatically.
+            </p>
+            <p>Morning Lock active? Finish its breathing exercise or wait timer first.</p>
+          </li>
+        </ol>
+
+        <aside className="study-app" aria-labelledby="download-title">
+          <div>
+            <h2 id="download-title">Try it for your next study session.</h2>
+            <p>For iPhone with iOS 26 or later. All features are free, with optional tips and no subscription.</p>
+            <a className="primary-link" href={appStoreUrl}>Get Airlock free <span aria-hidden="true">↗</span></a>
+          </div>
+          <AppStoreQr />
+        </aside>
+      </main>
+    </SiteChrome>
+  );
+}
