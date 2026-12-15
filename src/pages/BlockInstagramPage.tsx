@@ -4,7 +4,8 @@ import { AppStoreQr, SiteChrome } from '../components/SiteChrome';
 import { ShareLink } from '../components/ShareLink';
 
 export function BlockInstagramPage() {
-  const { appStoreUrl } = useContext(CampaignLinks);
+  const { appStoreUrl, siteSearch } = useContext(CampaignLinks);
+  const fromInstagram = siteSearch === '?utm_source=ig';
   return (
     <SiteChrome current="block-instagram" tone="paper">
       <main id="main" className="study-main one-app">
@@ -26,6 +27,10 @@ export function BlockInstagramPage() {
             <h2>Pick one app.</h2>
             <p>
               Reading this in Instagram? Open this guide in Safari before you block Instagram.
+            </p>
+            {fromInstagram && <ShareLink item="guide" mode="copyForSafari" />}
+            <p>
+              <a className="setup-download" href={appStoreUrl} rel="noreferrer">Get Airlock free</a> for iPhone with iOS 26 or later.
             </p>
             <p>
               Follow Airlock’s prompts to allow Screen Time access. Skipped setup? In Greenhouse,
@@ -63,7 +68,7 @@ export function BlockInstagramPage() {
             <h2 id="download-title">Try it for your next study session.</h2>
             <p>For iPhone with iOS 26 or later. All features are free, with optional tips and no subscription.</p>
             <a className="primary-link" href={appStoreUrl}>Get Airlock free <span aria-hidden="true">↗</span></a>
-            <ShareLink item="guide" />
+            <ShareLink item="guide" mode={fromInstagram ? 'nativeOnly' : 'auto'} />
             <div className="study-actions">
               <p>
                 Tried this setup? <a href="mailto:contact@airlockapp.org?subject=Airlock%20Instagram%20guide">Email us</a> about

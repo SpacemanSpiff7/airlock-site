@@ -517,6 +517,27 @@ test('the Instagram setup guide keeps the original campaign and offers a clean l
   }
 });
 
+test('the guide offers the right download before asking for Screen Time access', async () => {
+  const { BlockInstagramPage } = await server.ssrLoadModule('/src/pages/BlockInstagramPage.tsx');
+  function check(markup, value) {
+    const page = decode(markup);
+    const step = page.match(/<li><h2>Pick one app\.<\/h2>(.*?)<\/li>/s)?.[1];
+    assert.ok(step);
+    const link = 'href="' + value.appStoreUrl + '"';
+    assert.ok(step.includes(link) && step.indexOf(link) < step.indexOf('Follow Airlock'));
+    assert.match(step, /Get Airlock free<\/a> for iPhone with iOS 26 or later/);
+    assert.ok(page.split('<aside class="study-app"')[1].includes(link));
+    assert.doesNotMatch(step, /<button/);
+  }
+  check(await readFile('dist/block-instagram/index.html', 'utf8'), campaignLinksForSource(null));
+  for (const value of [
+    campaignLinksForSource('ig'), campaignLinksForSource('instagram'),
+    campaignLinksForSource(null, 'https://l.instagram.com/'), campaignLinksForSource('other')
+  ]) {
+    check(renderToStaticMarkup(createElement(CampaignLinks.Provider, { value }, createElement(BlockInstagramPage))), value);
+  }
+});
+
 test('the first block works from a skipped setup and names the actual confirmation button', async () => {
   const page = await readFile('dist/block-instagram/index.html', 'utf8');
   const step = page.match(/<li><h2>Pick one app\.<\/h2>(.*?)<\/li>/s)?.[1];

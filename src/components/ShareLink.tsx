@@ -27,12 +27,19 @@ export async function shareLink(browser: Pick<Navigator, 'share' | 'clipboard'>,
   }
 }
 
-export function ShareLink({ item }: { item: Item }) {
+type Mode = 'auto' | 'copyForSafari' | 'nativeOnly';
+
+export function ShareLink({ item, mode = 'auto' }: { item: Item; mode?: Mode }) {
+  const forSafari = mode === 'copyForSafari';
   const label = item === 'demo' ? 'Demo link' : 'Guide link';
   const shareLabel = item === 'demo' ? 'Share demo link' : 'Share this guide';
   const [state, setState] = useState<LinkState | null>(null);
   const [busy, setBusy] = useState(false);
-  useEffect(() => setState(typeof navigator.share === 'function' ? 'share' : 'copy'), []);
+  useEffect(() => {
+    if (mode === 'copyForSafari') setState('copy');
+    else if (typeof navigator.share === 'function') setState('share');
+    else setState(mode === 'nativeOnly' ? null : 'copy');
+  }, [mode]);
   if (!state) return null;
 
   const action = state === 'share' ? 'share' : 'copy';
@@ -47,11 +54,11 @@ export function ShareLink({ item }: { item: Item }) {
   return (
     <div className="study-actions">
       <button type="button" className="study-button" onClick={handleClick} aria-disabled={busy}>
-        {action === 'share' ? shareLabel : `Copy ${item} link`}
+        {forSafari ? 'Copy link for Safari' : action === 'share' ? shareLabel : `Copy ${item} link`}
       </button>
       <span role="status">
         {state === 'offerCopy' && `Sharing didn’t work. You can copy the ${item} link instead.`}
-        {state === 'copied' && `${label} copied.`}
+        {state === 'copied' && (forSafari ? 'Copied. Open Safari and paste the link in the address bar.' : `${label} copied.`)}
         {state === 'manual' && 'Couldn’t copy the link. Select and copy it below.'}
       </span>
       {state === 'manual' && (
