@@ -96,6 +96,35 @@ test('robots permits crawling and sitemap contains exactly the canonical pages',
   assert.deepEqual([...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1]), pages.map(([route]) => origin + route));
 });
 
+test('sitemap dates describe changed pages and use valid UTC calendar dates', async () => {
+  const sitemap = await readFile('dist/sitemap.xml', 'utf8');
+  const dated = new Set();
+  for (const [, entry] of sitemap.matchAll(/<url>([\s\S]*?)<\/url>/g)) {
+    const dates = [...entry.matchAll(/<lastmod>([^<]*)<\/lastmod>/g)];
+    if (dates.length === 0) continue;
+    const url = entry.match(/<loc>([^<]+)<\/loc>/)[1];
+    assert.equal(dates.length, 1, url);
+    const day = dates[0][1];
+    assert.match(day, /^\d{4}-\d{2}-\d{2}$/);
+    assert.equal(new Date(day).toISOString().slice(0, 10), day);
+    assert.ok(day <= new Date().toISOString().slice(0, 10), url);
+    dated.add(url);
+  }
+  for (const route of ['/', '/study/', '/block-instagram/', '/press/']) {
+    assert.ok(dated.has(origin + route), route);
+  }
+});
+
+test('the homepage title names the iPhone app and the description explains a manual unlock', async () => {
+  const html = await readFile('dist/index.html', 'utf8');
+  const head = html.slice(0, html.indexOf('</head>'));
+  const titles = [...head.matchAll(/<title>([^<]+)<\/title>/g)];
+  assert.deepEqual(titles.map(match => decode(match[1])), ['Airlock: Breathe & Focus | Free iPhone App Blocker']);
+  const descriptions = [...head.matchAll(/<meta\s+name="description"\s+content="([^"]+)"/g)];
+  assert.equal(descriptions.length, 1);
+  assert.match(descriptions[0][1], /apps to block.*guided breathing.*tap Unlock.*iOS 26 or later/);
+});
+
 test('only the homepage offers the native Safari banner for Airlock', async () => {
   for (const [route, file] of pages) {
     const html = await readFile(`dist/${file}`, 'utf8');
