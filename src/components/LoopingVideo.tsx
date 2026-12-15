@@ -5,9 +5,10 @@ interface LoopingVideoProps {
   poster: string;
   label: string;
   children: ReactNode;
+  caption: ReactNode;
 }
 
-export function LoopingVideo({ src, poster, label, children }: LoopingVideoProps) {
+export function LoopingVideo({ src, poster, label, children, caption }: LoopingVideoProps) {
   const sectionRef = useRef<HTMLElement | null>(null);
   const videoRef = useRef<HTMLVideoElement | null>(null);
 
@@ -67,7 +68,7 @@ export function LoopingVideo({ src, poster, label, children }: LoopingVideoProps
   return (
     <article ref={sectionRef} className="story-row loop-story">
       <div className="loop-story-copy">{children}</div>
-      <div className="loop-story-media">
+      <figure className="loop-story-media">
         <div className="phone-frame looping-phone-frame">
           <video
             id="session-video"
@@ -82,7 +83,8 @@ export function LoopingVideo({ src, poster, label, children }: LoopingVideoProps
             preload="none"
           />
         </div>
-      </div>
+        <figcaption>{caption}</figcaption>
+      </figure>
     </article>
   );
 }

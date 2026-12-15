@@ -518,35 +518,45 @@ test('the short practice explains how to finish, then unlock, and keeps feedback
   assert.ok(page.includes('screenshots'));
 });
 
-test('sharing the setup hands off only its canonical link, even after an Instagram visit', async () => {
-  const { shareGuide } = await server.ssrLoadModule('/src/pages/BlockInstagramPage.tsx');
-  const guide = new URL('/block-instagram/', origin).href;
-  const shared = [];
-  const copied = [];
-  const browser = {
-    share: async data => shared.push(data),
-    clipboard: { writeText: async text => copied.push(text) }
-  };
-  assert.equal(await shareGuide(browser, 'share'), 'share');
-  assert.deepEqual(shared, [{ url: guide }]);
-  assert.deepEqual(copied, []);
-  assert.equal(await shareGuide(browser, 'copy'), 'copied');
-  assert.deepEqual(copied, [guide]);
-  assert.equal(shared.length, 1);
-});
+for (const [item, expected] of [['guide', '/block-instagram/'], ['demo', '/#session-video']]) {
+  test(`sharing the ${item} hands off only its canonical link`, async () => {
+    const { shareLink } = await server.ssrLoadModule('/src/components/ShareLink.tsx');
+    const url = new URL(expected, origin).href;
+    const shared = [];
+    const copied = [];
+    const browser = {
+      share: async data => shared.push(data),
+      clipboard: { writeText: async text => copied.push(text) }
+    };
+    assert.equal(await shareLink(browser, item, 'share'), 'share');
+    assert.deepEqual(shared, [{ url }]);
+    assert.deepEqual(copied, []);
+    assert.equal(await shareLink(browser, item, 'copy'), 'copied');
+    assert.deepEqual(copied, [url]);
+    assert.equal(shared.length, 1);
+  });
 
-test('closing the share sheet never copies, and unavailable tools offer a manual path', async () => {
-  const { shareGuide } = await server.ssrLoadModule('/src/pages/BlockInstagramPage.tsx');
-  let writes = 0;
-  const browser = {
-    share: async () => { throw new DOMException('Closed', 'AbortError'); },
-    clipboard: { writeText: async () => { writes++; throw new Error('Unavailable'); } }
-  };
-  assert.equal(await shareGuide(browser, 'share'), 'share');
-  browser.share = async () => { throw new DOMException('Denied', 'NotAllowedError'); };
-  assert.equal(await shareGuide(browser, 'share'), 'offerCopy');
-  assert.equal(writes, 0);
-  assert.equal(await shareGuide(browser, 'copy'), 'manual');
-  assert.equal(writes, 1);
-  assert.equal(await shareGuide({}, 'copy'), 'manual');
+  test(`closing the ${item} share sheet never copies, and unavailable tools allow manual copy`, async () => {
+    const { shareLink } = await server.ssrLoadModule('/src/components/ShareLink.tsx');
+    let writes = 0;
+    const browser = {
+      share: async () => { throw new DOMException('Closed', 'AbortError'); },
+      clipboard: { writeText: async () => { writes++; throw new Error('Unavailable'); } }
+    };
+    assert.equal(await shareLink(browser, item, 'share'), 'share');
+    browser.share = async () => { throw new DOMException('Denied', 'NotAllowedError'); };
+    assert.equal(await shareLink(browser, item, 'share'), 'offerCopy');
+    assert.equal(writes, 0);
+    assert.equal(await shareLink(browser, item, 'copy'), 'manual');
+    assert.equal(writes, 1);
+    assert.equal(await shareLink({}, item, 'copy'), 'manual');
+  });
+}
+
+test('the shared demo lands on a video with a visible earlier-version caption even without JavaScript', () => {
+  const home = render('/');
+  const demo = home.match(/<figure class="loop-story-media">(.*?)<\/figure>/s)?.[1];
+  assert.ok(demo);
+  assert.match(demo, /<video [^>]*id="session-video"/);
+  assert.match(demo, /<figcaption>.*Recorded in an earlier version of Airlock\./s);
 });

@@ -1017,14 +1017,17 @@ summary:focus-visible {
 .loop-story-media {
   position: relative;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: 1.5rem;
+  margin: 0;
   width: min(100%, 430px);
   justify-self: center;
   place-items: center;
 }
 
-.looping-phone-frame {
+.loop-story-media .looping-phone-frame {
   position: relative;
-  width: min(100%, 375px);
+  width: min(100%, 375px, max(200px, 42svh - 2.5rem));
   overflow: hidden;
   animation: none;
   transform: rotate(-1.35deg);
@@ -1036,6 +1039,7 @@ summary:focus-visible {
 
 .looping-phone-frame video {
   scroll-margin-top: 3svh;
+  aspect-ratio: 440 / 960;
   display: block;
   width: 100%;
   border-radius: 2.48rem;
@@ -1047,12 +1051,43 @@ summary:focus-visible {
   backface-visibility: hidden;
 }
 
+.loop-story-media figcaption {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
 .real-app-note {
-  color: var(--gold) !important;
-  font-size: 0.76rem !important;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: var(--sky);
+}
+
+.loop-story-media .study-actions {
+  justify-content: center;
+  column-gap: 0;
+  color: var(--paper);
+}
+
+.loop-story-media textarea::selection {
+  color: var(--ink);
+  background: var(--paper);
+}
+
+.loop-story-media .study-button {
+  color: inherit;
+}
+
+.loop-story-media .study-button:is(:hover, :active) {
+  color: var(--ink);
+}
+
+.loop-story-media :is(button, textarea):focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 5px;
 }
 
 .story-unlock {
@@ -1891,10 +1926,6 @@ summary:focus-visible {
     width: min(76vw, 330px);
   }
 
-  .looping-phone-frame {
-    width: 100%;
-  }
-
 
   .phone-frame {
     width: min(82vw, 350px);
@@ -2014,7 +2045,8 @@ summary:focus-visible {
   *::before,
   *::after {
     scroll-behavior: auto !important;
-    transition-duration: 0.01ms !important;
+    /* A nonzero transition can shift a fragment target after the browser scrolls. */
+    transition-duration: 0s !important;
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
   }

@@ -7,6 +7,7 @@ import breatheVideo from '../assets/video/breathe.mp4';
 import CurvedLoop from '../components/CurvedLoop';
 import { FlowerLifecycle } from '../components/FlowerLifecycle';
 import GhostFibers from '../components/GhostFibers';
+import { ShareLink } from '../components/ShareLink';
 import { LoopingVideo } from '../components/LoopingVideo';
 import { PhoneFrame } from '../components/PhoneFrame';
 import { AppStoreQr, SiteChrome } from '../components/SiteChrome';
@@ -139,6 +140,12 @@ export function HomePage() {
           <LoopingVideo
             src={breatheVideo}
             poster={breathePoster}
+            caption={
+              <>
+                <p className="real-app-note">Recorded in an earlier version of Airlock.</p>
+                <ShareLink item="demo" />
+              </>
+            }
             label="Airlock breathing session recorded in an earlier app version"
           >
             <div className="step-copy">
@@ -149,7 +156,6 @@ export function HomePage() {
                 and see what you earned, pause the session and tap <strong>End session</strong>. You can change the
                 session length, breathing exercise, pace, and haptics.
               </p>
-              <p className="real-app-note">Recorded in an earlier version of Airlock.</p>
               <a className="text-link" href={flowerReelLink.href} rel="noreferrer">
                 {flowerReelLink.label} <span aria-hidden="true">{flowerReelLink.arrow}</span>
               </a>

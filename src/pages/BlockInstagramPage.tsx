@@ -1,61 +1,7 @@
-import { useContext, useEffect, useState } from 'react';
+import { useContext } from 'react';
 import { CampaignLinks } from '../attribution';
 import { AppStoreQr, SiteChrome } from '../components/SiteChrome';
-
-const guideUrl = 'https://airlockapp.org/block-instagram/';
-type GuideState = 'share' | 'copy' | 'offerCopy' | 'copied' | 'manual';
-
-export async function shareGuide(browser: Pick<Navigator, 'share' | 'clipboard'>, action: 'share' | 'copy') {
-  if (action === 'share') {
-    try {
-      await browser.share({ url: guideUrl });
-      return 'share';
-    } catch (error) {
-      // Never write to the clipboard when the visitor cancels or sharing fails.
-      return error instanceof DOMException && error.name === 'AbortError' ? 'share' : 'offerCopy';
-    }
-  }
-
-  try {
-    await browser.clipboard.writeText(guideUrl);
-    return 'copied';
-  } catch {
-    return 'manual';
-  }
-}
-
-function GuideLink() {
-  const [state, setState] = useState<GuideState | null>(null);
-  const [busy, setBusy] = useState(false);
-  useEffect(() => setState(typeof navigator.share === 'function' ? 'share' : 'copy'), []);
-  if (!state) return null;
-
-  const action = state === 'share' ? 'share' : 'copy';
-  async function handleClick() {
-    if (busy) return;
-    setBusy(true);
-    setState(action);
-    setState(await shareGuide(navigator, action));
-    setBusy(false);
-  }
-
-  return (
-    <div className="study-actions">
-      <button type="button" className="study-button" onClick={handleClick} aria-disabled={busy}>
-        {action === 'share' ? 'Share this guide' : 'Copy guide link'}
-      </button>
-      <span role="status">
-        {state === 'offerCopy' && 'Sharing didn’t work. You can copy the guide link instead.'}
-        {state === 'copied' && 'Guide link copied.'}
-        {state === 'manual' && 'Couldn’t copy the link. Select and copy it below.'}
-      </span>
-      {state === 'manual' && (
-        <textarea aria-label="Guide link" readOnly rows={5} value={guideUrl}
-          onFocus={event => event.currentTarget.select()} />
-      )}
-    </div>
-  );
-}
+import { ShareLink } from '../components/ShareLink';
 
 export function BlockInstagramPage() {
   const { appStoreUrl } = useContext(CampaignLinks);
@@ -117,7 +63,7 @@ export function BlockInstagramPage() {
             <h2 id="download-title">Try it for your next study session.</h2>
             <p>For iPhone with iOS 26 or later. All features are free, with optional tips and no subscription.</p>
             <a className="primary-link" href={appStoreUrl}>Get Airlock free <span aria-hidden="true">↗</span></a>
-            <GuideLink />
+            <ShareLink item="guide" />
             <div className="study-actions">
               <p>
                 Tried this setup? <a href="mailto:contact@airlockapp.org?subject=Airlock%20Instagram%20guide">Email us</a> about
