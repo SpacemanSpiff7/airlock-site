@@ -1024,6 +1024,29 @@ summary:focus-visible {
   color: var(--paper);
 }
 
+.unlock-actions { display: contents; }
+
+@media screen and (min-width: 60rem) {
+  .story-unlock .step-copy { container-type: inline-size; }
+  .unlock-actions {
+    display: grid;
+    grid-template-columns: 141px minmax(0, 16rem);
+    align-items: center;
+    gap: .45rem 1.5rem;
+    margin-top: 2rem;
+  }
+  .unlock-actions .app-store-qr { display: contents; }
+  .unlock-actions .app-store-qr img { grid-row: 1 / 3; margin: 0; }
+  .unlock-actions .app-store-qr figcaption { align-self: end; color: var(--sky); text-align: left; }
+  .unlock-actions .unlock-download { margin: 0; align-self: start; justify-self: start; overflow-wrap: anywhere; }
+
+  @container (width < calc(141px + 15rem)) {
+    .unlock-actions .app-store-qr img { grid-row: 1; }
+    .unlock-actions .app-store-qr figcaption { align-self: center; }
+    .unlock-actions .unlock-download { grid-column: 1 / -1; margin-top: .5rem; }
+  }
+}
+
 .unlock-example {
   width: min(100%, 27rem);
   margin: 0;
@@ -1221,7 +1244,7 @@ summary:focus-visible {
 .study-app .eyebrow { margin-bottom: 1rem; }
 .study-app p + p { margin-top: 1rem; }
 .study-app .primary-link { margin-top: 1.5rem; border: 1px solid var(--ink); }
-.study-qr { display: none; }
+.app-store-qr { display: none; }
 @media screen and (min-width: 60rem) {
   .study-app {
     display: grid;
@@ -1229,9 +1252,9 @@ summary:focus-visible {
     gap: 2.5rem;
     align-items: center;
   }
-  .study-qr { display: block; margin: 0; text-align: center; }
-  .study-qr img { display: block; margin: 0 auto .6rem; }
-  .study-qr figcaption { font-size: .875rem; line-height: 1.5; text-wrap: balance; overflow-wrap: anywhere; }
+  .app-store-qr { display: block; margin: 0; text-align: center; }
+  .app-store-qr img { display: block; margin: 0 auto .6rem; }
+  .app-store-qr figcaption { font-size: .875rem; line-height: 1.5; text-wrap: balance; overflow-wrap: anywhere; }
 }
 
 .study-sources { max-width: 800px; padding-top: 2rem; border-top: 1px solid var(--ink); }

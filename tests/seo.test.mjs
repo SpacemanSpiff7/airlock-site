@@ -308,23 +308,31 @@ test('the blank plan matches the four worksheet lines and includes only the publ
   assert.doesNotMatch(html, /Copy blank plan|Copied\.|<textarea/);
 });
 
-test('each study QR matches its adjacent App Store link for the same campaign', async () => {
+test('the homepage and guide pair each desktop QR with the correct App Store link', async () => {
+  const { HomePage } = await server.ssrLoadModule('/src/pages/HomePage.tsx');
   const { StudyPage } = await server.ssrLoadModule('/src/pages/StudyPage.tsx');
   // Decoded with Core Image. Re-scan the images before updating these fingerprints.
   const scans = new Map([
     ['website', '894197b0887b3448628c3537a0ea847fa214b70276f31c86216d3d3af15abf05'],
     ['instagram_bio', '181f2442a1ac7a6ecaa4d01f5f72f134fe071a3b75ef672c9f76f3d9c966c66e']
   ]);
-  for (const source of [null, 'ig']) {
-    const value = campaignLinksForSource(source);
-    const html = renderToStaticMarkup(createElement(CampaignLinks.Provider, { value }, createElement(StudyPage)));
-    const section = html.match(/<aside class="study-app".*?<\/aside>/s)[0];
-    const campaign = new URL(value.appStoreUrl).searchParams.get('ct');
-    assert.equal(value.appStoreUrl, 'https://apps.apple.com/app/apple-store/id6808816509?pt=128785261&ct=' + campaign + '&mt=8');
-    assert.ok(section.includes('href="' + value.appStoreUrl.replaceAll('&', '&amp;') + '"'));
-    const codes = [...section.matchAll(/<img [^>]*src="(\/study\/app-store-[^"]+\.png)"/g)];
-    assert.equal(codes.length, 1);
-    const png = await readFile('dist' + codes[0][1]);
-    assert.equal(createHash('sha256').update(png).digest('hex'), scans.get(campaign));
+  for (const [Page, block] of [
+    [HomePage, /<article class="story-row story-unlock".*?<\/article>/s],
+    [StudyPage, /<aside class="study-app".*?<\/aside>/s]
+  ]) {
+    for (const source of [null, 'ig']) {
+      const value = campaignLinksForSource(source);
+      const html = renderToStaticMarkup(createElement(CampaignLinks.Provider, { value }, createElement(Page)));
+      const section = html.match(block)[0];
+      const campaign = new URL(value.appStoreUrl).searchParams.get('ct');
+      assert.equal(value.appStoreUrl, 'https://apps.apple.com/app/apple-store/id6808816509?pt=128785261&ct=' + campaign + '&mt=8');
+      assert.ok(section.includes('href="' + value.appStoreUrl.replaceAll('&', '&amp;') + '"'));
+      const codes = [...html.matchAll(/<img [^>]*src="(\/study\/app-store-[^"]+\.png)"/g)];
+      assert.equal(codes.length, 1);
+      assert.ok(section.includes(codes[0][0]));
+      assert.match(section, /<figure [^>]*aria-hidden="true">\s*<img [^>]*alt=""[^>]*loading="lazy"/);
+      const png = await readFile('dist' + codes[0][1]);
+      assert.equal(createHash('sha256').update(png).digest('hex'), scans.get(campaign));
+    }
   }
 });

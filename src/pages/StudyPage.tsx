@@ -1,4 +1,4 @@
-import { SiteChrome } from '../components/SiteChrome';
+import { AppStoreQr, SiteChrome } from '../components/SiteChrome';
 import { useContext, useEffect, useState } from 'react';
 import { CampaignLinks } from '../attribution';
 
@@ -45,7 +45,7 @@ function CopyStudyPlan() {
 }
 
 export function StudyPage() {
-  const { appStoreUrl, appStoreQr, siteSearch } = useContext(CampaignLinks);
+  const { appStoreUrl, siteSearch } = useContext(CampaignLinks);
   return (
     <SiteChrome current="study" tone="paper">
       <main id="main" className="study-main">
@@ -96,10 +96,7 @@ export function StudyPage() {
             <p><a href={`../${siteSearch}#breathe`}>Watch a recorded Airlock breathing session</a></p>
             <a className="primary-link" href={appStoreUrl}>Download Airlock free <span aria-hidden="true">↗</span></a>
           </div>
-          <figure className="study-qr" aria-hidden="true">
-            <img src={appStoreQr} alt="" width="141" height="141" loading="lazy" />
-            <figcaption>Scan with your iPhone to open the App Store.</figcaption>
-          </figure>
+          <AppStoreQr />
         </aside>
 
         <section className="study-sources" aria-labelledby="study-sources-title">

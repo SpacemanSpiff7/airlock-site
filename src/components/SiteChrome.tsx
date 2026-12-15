@@ -17,6 +17,17 @@ const routes = {
   study: { fromHome: './study/', fromInside: '../study/' }
 };
 
+export function AppStoreQr() {
+  const { appStoreQr } = useContext(CampaignLinks);
+
+  return (
+    <figure className="app-store-qr" aria-hidden="true">
+      <img src={appStoreQr} alt="" width="141" height="141" loading="lazy" />
+      <figcaption>Scan with your iPhone to open the App Store.</figcaption>
+    </figure>
+  );
+}
+
 export function SiteChrome({ current, children, tone = 'night' }: SiteChromeProps) {
   const inside = current !== 'home';
   const { siteSearch, appStoreUrl } = useContext(CampaignLinks);

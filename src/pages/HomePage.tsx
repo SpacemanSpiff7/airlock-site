@@ -9,7 +9,7 @@ import { FlowerLifecycle } from '../components/FlowerLifecycle';
 import GhostFibers from '../components/GhostFibers';
 import { LoopingVideo } from '../components/LoopingVideo';
 import { PhoneFrame } from '../components/PhoneFrame';
-import { SiteChrome } from '../components/SiteChrome';
+import { AppStoreQr, SiteChrome } from '../components/SiteChrome';
 import { CampaignLinks, flowerReelLink } from '../attribution';
 
 export function HomePage() {
@@ -164,9 +164,12 @@ export function HomePage() {
                 Choose 5 to 30 minutes, then tap the unlock button to use that much Airtime.
                 When time runs out, Airlock blocks your selected apps and websites again.
               </p>
-              <a className="text-link unlock-download" href={appStoreUrl} target="_blank" rel="noreferrer">
-                Download Airlock free <span aria-hidden="true">↗</span>
-              </a>
+              <div className="unlock-actions">
+                <AppStoreQr />
+                <a className="text-link unlock-download" href={appStoreUrl} target="_blank" rel="noreferrer">
+                  Download Airlock free <span aria-hidden="true">↗</span>
+                </a>
+              </div>
             </div>
             <figure className="unlock-example">
               <img
