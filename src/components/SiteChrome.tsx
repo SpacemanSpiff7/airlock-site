@@ -2,7 +2,7 @@ import { useContext, type ReactNode } from 'react';
 import { CampaignLinks } from '../attribution';
 import appIcon from '../assets/app-icon.png';
 
-type PageName = 'home' | 'privacy' | 'support' | 'study';
+type PageName = 'home' | 'privacy' | 'support' | 'study' | 'press';
 
 interface SiteChromeProps {
   current: PageName;
@@ -14,6 +14,7 @@ const routes = {
   home: { fromHome: './', fromInside: '../' },
   privacy: { fromHome: './privacy/', fromInside: '../privacy/' },
   support: { fromHome: './support/', fromInside: '../support/' },
+  press: { fromHome: './press/', fromInside: '../press/' },
   study: { fromHome: './study/', fromInside: '../study/' }
 };
 
@@ -57,6 +58,7 @@ export function SiteChrome({ current, children, tone = 'night' }: SiteChromeProp
         <p className="copyright">© 2026 Airlock.</p>
         <div className="footer-links">
           <a href={link('study')} aria-current={current === 'study' ? 'page' : undefined}>Study guide</a>
+          {current === 'home' && <a href={link('press')}>Press kit</a>}
           {current !== 'privacy' && <a href={link('privacy')}>Privacy</a>}
           {current !== 'support' && <a href={link('support')}>Support</a>}
           {(current === 'privacy' || current === 'support') && (

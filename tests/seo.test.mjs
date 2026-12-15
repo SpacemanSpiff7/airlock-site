@@ -25,7 +25,8 @@ const pages = [
     'Retention and deletion', 'contact@airlockapp.org'
   ]],
   ['/support/', 'support/index.html', ['Tell us what happened.', 'Why does Airlock need Screen Time permission?', 'Where is my data?', 'How do I report a bug?', 'Use Airtime opens Airlock directly', 'You can also open Airlock yourself.', 'Unlock for 5 min', 'contact@airlockapp.org']],
-  ['/study/', 'study/index.html', ['Name one concrete task.', 'Your next block', 'Return at', 'Next action', 'iOS 26 or later', 'no subscription', 'not endorsements of Airlock']]
+  ['/study/', 'study/index.html', ['Name one concrete task.', 'Your next block', 'Return at', 'Next action', 'iOS 26 or later', 'no subscription', 'not endorsements of Airlock']],
+  ['/press/', 'press/index.html', ['Press kit', 'iOS 26 or later', 'contact@airlockapp.org', '15 minutes selected', 'Simulator captures use sample data.', 'Download press kit']]
 ];
 const server = await createServer({ configLoader: 'runner', server: { middlewareMode: true, ws: false }, appType: 'custom' });
 after(() => server.close());
@@ -334,5 +335,33 @@ test('the homepage and guide pair each desktop QR with the correct App Store lin
       const png = await readFile('dist' + codes[0][1]);
       assert.equal(createHash('sha256').update(png).digest('hex'), scans.get(campaign));
     }
+  }
+});
+
+test('press downloads match the reviewed 1.1 originals and keep campaign tags off the files', async () => {
+  const { HomePage } = await server.ssrLoadModule('/src/pages/HomePage.tsx');
+  const { PressPage } = await server.ssrLoadModule('/src/pages/PressPage.tsx');
+  const assets = {
+    'airlock-breathe.png': '04accf21730e2be84e1b087d26c8884a500a081a04ad58d89f3fcbfab67e78a4',
+    'airlock-day.png': 'ea5bf4345855cb8853b10749a2c8bf63a4f80108979251f20f0a88d4625ac7a9',
+    'airlock-icon.png': 'e79da5dc5bac56756c998d24a268f37f5b0506a4bb9a7d7caf4ed2c93965690d',
+    'airlock-press-kit.zip': '7b9ced96e08120c39d478bc9903dc91534dbc64d9d3547befd84f7e52e738e2f',
+    'airlock-setup.png': '00312c7c87a48db1ff979313d69b70bd3aaf299e2c2c57038c1a1f2f44b30276',
+    'airlock-unlock.png': '537f2e862c5fd0dd3dd538e186239190df4394a175664e9268992be329bef483',
+  };
+  for (const [name, hash] of Object.entries(assets)) {
+    const bytes = await readFile('dist/press/' + name);
+    assert.equal(createHash('sha256').update(bytes).digest('hex'), hash, name);
+  }
+  for (const source of [null, 'ig']) {
+    const value = campaignLinksForSource(source);
+    const html = Page => decode(renderToStaticMarkup(createElement(CampaignLinks.Provider, { value }, createElement(Page))));
+    assert.ok(html(HomePage).includes('href="./press/' + value.siteSearch + '"'));
+    const page = html(PressPage);
+    assert.ok(page.includes('href="' + value.appStoreUrl + '"'));
+    assert.ok(page.includes('href="https://www.instagram.com/airlockapp/"'));
+    assert.ok(page.includes('href="mailto:contact@airlockapp.org"'));
+    const links = [...page.matchAll(/<a [^>]*href="\/press\/([^"]+)"[^>]*download[^>]*>/g)];
+    assert.deepEqual(links.map(m => m[1]).sort(), Object.keys(assets).sort());
   }
 });
